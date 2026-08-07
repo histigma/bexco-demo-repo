@@ -2,14 +2,16 @@
   color-scheme: light;
   font-family:
     "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --bg: #f5fbef;
-  --panel: #ffffff;
-  --primary: #2f8f46;
-  --primary-dark: #1f6f35;
-  --accent: #f7c948;
-  --text: #203126;
-  --muted: #607064;
-  --shadow: 0 18px 45px rgba(42, 92, 52, 0.16);
+  --bg: #fff8e7;
+  --panel: #fffdf8;
+  --primary: #67a95b;
+  --primary-dark: #3f7d45;
+  --accent: #ffd66b;
+  --peach: #ffd6c2;
+  --sky: #dff5ff;
+  --text: #3a3227;
+  --muted: #776b5d;
+  --shadow: 0 20px 48px rgba(142, 92, 42, 0.15);
 }
 
 * {
@@ -21,8 +23,24 @@ body {
   margin: 0;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(247, 201, 72, 0.3), transparent 28rem),
-    linear-gradient(135deg, #e9f8df 0%, var(--bg) 48%, #e2f5ff 100%);
+    radial-gradient(circle at 12% 8%, rgba(255, 214, 107, 0.46), transparent 20rem),
+    radial-gradient(circle at 88% 18%, rgba(255, 214, 194, 0.52), transparent 22rem),
+    radial-gradient(circle at 50% 100%, rgba(223, 245, 255, 0.78), transparent 26rem),
+    linear-gradient(135deg, #fff3dc 0%, var(--bg) 50%, #effbe8 100%);
+}
+
+body::before {
+  content: "🌸  🌞  🐝  🌿  🌼";
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: -1;
+  width: min(760px, 90vw);
+  color: rgba(119, 107, 93, 0.22);
+  font-size: clamp(2rem, 8vw, 4rem);
+  letter-spacing: 0.45em;
+  text-align: center;
+  transform: translateX(-50%);
 }
 
 button {
@@ -41,13 +59,17 @@ button {
 .activity {
   border: 1px solid rgba(47, 143, 70, 0.12);
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 253, 248, 0.88);
   box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
 }
 
 .hero {
   padding: 42px;
   text-align: center;
+  background:
+    linear-gradient(145deg, rgba(255, 253, 248, 0.94), rgba(255, 246, 221, 0.92)),
+    var(--panel);
 }
 
 .eyebrow {
@@ -56,7 +78,7 @@ button {
   padding: 8px 14px;
   border-radius: 999px;
   color: var(--primary-dark);
-  background: #def3d7;
+  background: #fff0bd;
   font-weight: 800;
 }
 
@@ -70,6 +92,7 @@ h1 {
   margin-bottom: 16px;
   font-size: clamp(2.2rem, 7vw, 4.4rem);
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 h2 {
@@ -100,15 +123,25 @@ h2 {
 }
 
 .learning-goals li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 14px 16px;
   border-radius: 18px;
-  background: #f0f8eb;
+  background: linear-gradient(135deg, #fff9df, #eef9e9);
   font-weight: 700;
 }
 
-.learning-goals li::before {
+.learning-goals li:nth-child(1)::before {
   content: "🌱";
-  margin-right: 8px;
+}
+
+.learning-goals li:nth-child(2)::before {
+  content: "🌷";
+}
+
+.learning-goals li:nth-child(3)::before {
+  content: "☀️";
 }
 
 .study-panel {
@@ -134,9 +167,12 @@ h2 {
   border-radius: 30px;
   color: var(--text);
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(239, 250, 235, 0.96)),
+    radial-gradient(circle at top left, rgba(255, 214, 107, 0.28), transparent 18rem),
+    linear-gradient(160deg, rgba(255, 253, 248, 0.98), rgba(239, 250, 235, 0.98)),
     var(--panel);
-  box-shadow: inset 0 0 0 3px rgba(47, 143, 70, 0.14);
+  box-shadow:
+    inset 0 0 0 3px rgba(103, 169, 91, 0.18),
+    inset 0 -10px 0 rgba(255, 214, 107, 0.16);
   cursor: pointer;
   place-items: center;
   text-align: center;
@@ -157,7 +193,8 @@ h2 {
 
 .flash-card.is-answer {
   background:
-    linear-gradient(160deg, rgba(255, 250, 225, 0.98), rgba(236, 248, 223, 0.98)),
+    radial-gradient(circle at top right, rgba(223, 245, 255, 0.72), transparent 18rem),
+    linear-gradient(160deg, rgba(255, 247, 218, 0.98), rgba(255, 235, 221, 0.98)),
     var(--panel);
 }
 
@@ -165,9 +202,10 @@ h2 {
   align-self: start;
   padding: 8px 16px;
   border-radius: 999px;
-  color: #735700;
+  color: #6b4c00;
   background: var(--accent);
   font-weight: 900;
+  box-shadow: 0 6px 0 rgba(214, 158, 46, 0.18);
 }
 
 .card-content {
@@ -200,14 +238,19 @@ h2 {
   border: 0;
   border-radius: 999px;
   color: white;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), #7fc96c);
   font-weight: 900;
   cursor: pointer;
+  box-shadow: 0 8px 0 rgba(63, 125, 69, 0.22);
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .extra-controls button {
   color: var(--primary-dark);
-  background: #def3d7;
+  background: linear-gradient(135deg, #fff0bd, #e4f6d8);
 }
 
 .controls button:hover,
@@ -217,6 +260,8 @@ h2 {
   filter: brightness(0.96);
   outline: 3px solid rgba(47, 143, 70, 0.28);
   outline-offset: 3px;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 rgba(63, 125, 69, 0.18);
 }
 
 @media (max-width: 640px) {
