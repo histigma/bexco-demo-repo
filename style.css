@@ -1,0 +1,250 @@
+:root {
+  color-scheme: light;
+  font-family:
+    "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --bg: #f5fbef;
+  --panel: #ffffff;
+  --primary: #2f8f46;
+  --primary-dark: #1f6f35;
+  --accent: #f7c948;
+  --text: #203126;
+  --muted: #607064;
+  --shadow: 0 18px 45px rgba(42, 92, 52, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(247, 201, 72, 0.3), transparent 28rem),
+    linear-gradient(135deg, #e9f8df 0%, var(--bg) 48%, #e2f5ff 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.hero,
+.learning-goals,
+.study-panel,
+.activity {
+  border: 1px solid rgba(47, 143, 70, 0.12);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--primary-dark);
+  background: #def3d7;
+  font-weight: 800;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.hero-text,
+.activity p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.learning-goals,
+.activity {
+  margin-top: 20px;
+  padding: 28px;
+}
+
+.learning-goals ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-goals li {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f0f8eb;
+  font-weight: 700;
+}
+
+.learning-goals li::before {
+  content: "🌱";
+  margin-right: 8px;
+}
+
+.study-panel {
+  margin-top: 20px;
+  padding: 28px;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.flash-card {
+  display: grid;
+  width: 100%;
+  min-height: 320px;
+  padding: 34px;
+  border: 0;
+  border-radius: 30px;
+  color: var(--text);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(239, 250, 235, 0.96)),
+    var(--panel);
+  box-shadow: inset 0 0 0 3px rgba(47, 143, 70, 0.14);
+  cursor: pointer;
+  place-items: center;
+  text-align: center;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.flash-card:hover,
+.flash-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 3px rgba(47, 143, 70, 0.2),
+    0 18px 35px rgba(42, 92, 52, 0.16);
+  outline: none;
+}
+
+.flash-card.is-answer {
+  background:
+    linear-gradient(160deg, rgba(255, 250, 225, 0.98), rgba(236, 248, 223, 0.98)),
+    var(--panel);
+}
+
+.card-label {
+  align-self: start;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #735700;
+  background: var(--accent);
+  font-weight: 900;
+}
+
+.card-content {
+  max-width: 760px;
+  white-space: pre-line;
+  font-size: clamp(1.5rem, 4vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.card-hint {
+  align-self: end;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.controls,
+.extra-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.controls button,
+.extra-controls button {
+  min-width: 116px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  background: var(--primary);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.extra-controls button {
+  color: var(--primary-dark);
+  background: #def3d7;
+}
+
+.controls button:hover,
+.controls button:focus-visible,
+.extra-controls button:hover,
+.extra-controls button:focus-visible {
+  filter: brightness(0.96);
+  outline: 3px solid rgba(47, 143, 70, 0.28);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    width: min(100% - 20px, 960px);
+    padding: 20px 0;
+  }
+
+  .hero,
+  .learning-goals,
+  .study-panel,
+  .activity {
+    border-radius: 22px;
+    padding: 22px;
+  }
+
+  .status-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .flash-card {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .controls button,
+  .extra-controls button {
+    flex: 1 1 130px;
+  }
+}
